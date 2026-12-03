@@ -17,7 +17,7 @@ into route objects with a `path`, a list of `methods`, a `pattern`
 (`role:note,cmd:list`), and flags such as `autoreply`, `redirect`,
 `middleware`, `auth` and `secure`. It stores the context (the web
 framework object), the adapter and the options, and exposes them through
-the actions `role:web,routes:*` and `role:web,set:server` and the exports
+the actions `role:web` and `role:web,set:server` and the exports
 `web/context`, `web/mapRoutes` and `web/setServer`.
 
 **The adapter** owns the framework. It is a function

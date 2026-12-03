@@ -123,6 +123,6 @@ errors; they are passed to Express with `next(err)`.
 ## Exports and actions
 
 The adapter adds no actions, exports or decorations to Seneca. The
-actions and exports used with it belong to seneca-web: `role:web,routes:*`,
+actions and exports used with it belong to seneca-web: `role:web`,
 `role:web,set:server`, `init:web`, `web/context`, `web/mapRoutes` and
 `web/setServer` (see [Map routes at runtime](../how-to/map-routes-at-runtime.md)).

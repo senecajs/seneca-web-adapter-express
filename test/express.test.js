@@ -264,7 +264,7 @@ describe('express', () => {
         reply(null, { res: 'ping!' })
       })
 
-      si.add('role:web,routes:*', function (msg, cb) {
+      si.add('role:web', function (msg, cb) {
         msg.routes.middleware = [
           function (req, res, next) {
             res.type('application/json')
