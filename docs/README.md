@@ -72,7 +72,7 @@ adds no actions, exports, decorations or command line flags of its own.
 | Error `no context provided` | adapter error | [Adapter contract](reference/adapter-contract.md#errors) |
 | Error `expected valid middleware, got <value>` | adapter error | [Adapter contract](reference/adapter-contract.md#errors), [Add middleware](how-to/add-middleware.md) |
 | Route messages sent from the root instance (no inherited `fatal$`, `tx$` or `plugin$`) | behaviour | [Adapter contract](reference/adapter-contract.md#the-sending-instance), [How seneca-web adapters work](explanation/how-adapters-work.md#why-messages-are-sent-from-the-root-instance) |
-| `role:web,routes:*`, `role:web,set:server`, `init:web` | seneca-web actions used with the adapter | [Map routes at runtime](how-to/map-routes-at-runtime.md), [How seneca-web adapters work](explanation/how-adapters-work.md) |
+| `role:web`, `role:web,set:server`, `init:web` | seneca-web actions used with the adapter | [Map routes at runtime](how-to/map-routes-at-runtime.md), [How seneca-web adapters work](explanation/how-adapters-work.md) |
 | `web/context`, `web/mapRoutes`, `web/setServer` | seneca-web exports used with the adapter | [Map routes at runtime](how-to/map-routes-at-runtime.md), [Getting started](tutorials/getting-started.md) |
 | `read-body.js` | internal helper (raw body reader) | [Parse request bodies](how-to/parse-request-bodies.md) |
 

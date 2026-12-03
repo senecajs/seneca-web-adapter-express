@@ -24,7 +24,7 @@ seneca.act(
 )
 ```
 
-The message matches seneca-web's `role:web,routes:*` action, which maps
+The message matches seneca-web's `role:web` action, which maps
 the routes and calls the adapter with the plugin's context, `auth` and
 options. The reply is `{ routes }`, the list of route objects described
 in [Message payload](../reference/message-payload.md#argsroute).
