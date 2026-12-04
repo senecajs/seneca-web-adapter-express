@@ -32,8 +32,8 @@
   "scripts": {
     "bench": "node ./test/bench.js",
     "pretest": "eslint .",
-    "test": "mocha",
-    "test-debug": "mocha --inspect-brk --no-timeouts",
+    "test": "node --test --test-concurrency=1 --test-timeout=11111 \"test/*.test.js\"",
+    "test-debug": "node --inspect-brk --test --test-isolation=none \"test/*.test.js\"",
     "coverage": "nyc --reporter=html --report-dir=coverage npm test",
     "prettier": "prettier --write --no-semi --single-quote seneca-web-adapter-express.js test/*.js"
   },
@@ -60,13 +60,11 @@
     "express": "^5.1.0",
     "express-session": "^1.18.0",
     "globals": "^17.0.0",
-    "mocha": "^11.0.0",
     "nyc": "^18.0.0",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "prettier": "^1.19.1",
-    "seneca": "^4.0.0",
-    "sinon": "^19.0.0"
+    "seneca": "^4.0.0"
   },
   "repository": {
     "type": "git",

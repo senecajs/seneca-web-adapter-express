@@ -1,6 +1,7 @@
 'use strict'
 
-const assert = require('assert')
+const { describe, it, beforeEach, afterEach } = require('node:test')
+const assert = require('node:assert/strict')
 const Seneca = require('seneca')
 const Web = require('@seneca/web')
 const Express = require('express')
@@ -22,7 +23,7 @@ describe('passing req/res', () => {
     },
   ]
 
-  beforeEach((done) => {
+  beforeEach((t, done) => {
     app = Express()
     server = app.listen(3000, () => {
       si = Seneca({ log: 'silent' })
@@ -33,12 +34,12 @@ describe('passing req/res', () => {
     })
   })
 
-  afterEach((done) => {
+  afterEach((t, done) => {
     si.close(() => server.close(done))
   })
 
   describe('default case', () => {
-    beforeEach((done) => {
+    beforeEach((t, done) => {
       si.use(Web, { adapter, context: app, routes })
       si.ready(done)
     })
@@ -52,7 +53,7 @@ describe('passing req/res', () => {
   })
 
   describe('passing true', () => {
-    beforeEach((done) => {
+    beforeEach((t, done) => {
       si.use(Web, {
         adapter,
         context: app,
@@ -71,7 +72,7 @@ describe('passing req/res', () => {
   })
 
   describe('passing false', () => {
-    beforeEach((done) => {
+    beforeEach((t, done) => {
       si.use(Web, {
         adapter,
         context: app,

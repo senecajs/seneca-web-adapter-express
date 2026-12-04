@@ -1,9 +1,10 @@
 'use strict'
 
+const { describe, it, beforeEach, afterEach } = require('node:test')
 const Seneca = require('seneca')
 const Web = require('@seneca/web')
 const Express = require('express')
-const assert = require('assert')
+const assert = require('node:assert/strict')
 
 const BASE = 'http://127.0.0.1:3000'
 
@@ -31,7 +32,7 @@ describe('express', () => {
     },
   }
 
-  beforeEach((done) => {
+  beforeEach((t, done) => {
     app = Express()
     server = app.listen(3000, () => {
       si = Seneca({ log: 'silent' })
@@ -40,7 +41,7 @@ describe('express', () => {
     })
   })
 
-  afterEach((done) => {
+  afterEach((t, done) => {
     si.close(() => server.close(done))
   })
 
