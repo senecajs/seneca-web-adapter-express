@@ -24,14 +24,13 @@ release.
   transaction id of the mapping action, shared by all requests; and
   seneca-web's `plugin$`, which replaced the action's own, so that
   `this.error(code)` in route actions lost the plugin's error templates.
-* Tests: mocha 11 (`.mocharc.json` replaces `test/mocha.opts`), eslint 10
-  with a flat `eslint.config.js`, requests made with `fetch` instead of
-  `request`, sinon 19, passport 0.7, express-session 1.19, and Express 5
-  (the tests also passed unchanged on Express 4.22). The tests read the
-  action's error directly (`err.message`), without the Seneca 3
-  `err.orig` fallback. New tests for route messages: not fatal, one
-  transaction per request, plugin context kept. Tested with Seneca
-  4.0.0 and `@seneca/web` 3.0.0 on Node.js 26.
+* Tests: eslint 10 with a flat `eslint.config.js`, requests made with
+  `fetch` instead of `request`, passport 0.7, express-session 1.19, and
+  Express 5 (the tests also passed unchanged on Express 4.22). The
+  tests read the action's error directly (`err.message`), without the
+  Seneca 3 `err.orig` fallback. New tests for route messages: not
+  fatal, one transaction per request, plugin context kept. Tested with
+  Seneca 4.0.0 and `@seneca/web` 3.0.0 on Node.js 26.
 * Documentation reorganized (Diátaxis) under `docs/`, with runnable
   examples in `docs/examples/`; the duplicate `README.MD` was removed.
   `docs` and `CHANGES.md` are included in the published package. The
@@ -43,6 +42,14 @@ release.
 * `package.json`: `repository.url` in the `git+https` form,
   `publishConfig.access` `public`; `package-lock.json` is no longer
   committed.
+* Tests run on the Node.js test runner (`node:test`) with
+  `node:assert/strict` instead of mocha 11. The 20 tests are the same.
+  The test files run one at a time (`--test-concurrency=1`), as they
+  did under mocha, because each one starts Express on port 3000. The
+  login stub is a `mock.fn` of `node:test` instead of a sinon stub.
+  mocha, sinon, `.mocharc.json` and the mocha globals in
+  `eslint.config.js` are removed. `npm run coverage` still uses nyc.
+  The repository has an `.nvmrc` that selects Node.js 24.
 
 ## 1.2.0 2019-09-13
 

@@ -132,7 +132,9 @@ The [Senecajs org][] encourages open participation. If you feel you can
 help in any way, be it with documentation, examples, extra testing, or
 new features please get in touch.
 
-To run the tests (ESLint, then Mocha) on Node.js 24 or later:
+The tests use the Node.js test runner (`node:test`) with
+`node:assert/strict`. To run them (ESLint, then `node --test`) on
+Node.js 24 or later (`.nvmrc` selects 24):
 
 ```sh
 npm install
@@ -143,7 +145,8 @@ The tests run against the Seneca and Express versions in
 `devDependencies` (`seneca@^4.0.0` and `express@^5.1.0`). To test
 against Express 4, install it without saving,
 `npm install --no-save express@4`, then `npm test`; `npm install`
-restores the defaults. `npm run coverage`
+restores the defaults. The test files run one at a time, because each
+one starts Express on port 3000. `npm run coverage`
 writes a coverage report to `coverage/`. The examples run with
 `node docs/examples/<name>.js` and exit on their own.
 

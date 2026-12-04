@@ -1,7 +1,7 @@
 'use strict'
 
-const assert = require('assert')
-const Sinon = require('sinon')
+const { describe, it, beforeEach, afterEach, mock } = require('node:test')
+const assert = require('node:assert/strict')
 const Seneca = require('seneca')
 const Web = require('@seneca/web')
 
@@ -12,7 +12,8 @@ const Strategy = require('passport-local').Strategy
 
 const BASE = 'http://127.0.0.1:3000'
 
-const LoginStub = Sinon.stub()
+// The verify function of the local strategy: (username, password, done).
+const LoginStub = mock.fn()
 const user = { id: 123 }
 
 Passport.use(new Strategy(LoginStub))
@@ -63,8 +64,9 @@ describe('secured route', () => {
   let server = null
   let app = null
 
-  beforeEach((done) => {
-    LoginStub.reset()
+  beforeEach((t, done) => {
+    LoginStub.mock.resetCalls()
+    LoginStub.mock.restore()
     server = Express()
     server.use(Express.json())
     server.use(
@@ -85,26 +87,26 @@ describe('secured route', () => {
     })
   })
 
-  afterEach((done) => {
+  afterEach((t, done) => {
     si.close(() => app.close(done))
   })
 
   it('should redirect upon auth failure', async () => {
-    LoginStub.callsArgWith(2, null, false)
+    LoginStub.mock.mockImplementation((username, password, done) => done(null, false))
     const res = await fetch(BASE + '/profile', { redirect: 'manual' })
     assert.equal(res.status, 302)
     assert.equal(res.headers.get('location'), '/')
   })
 
   it('should fail and redirect user back to home', async () => {
-    LoginStub.callsArgWith(2, null, false)
+    LoginStub.mock.mockImplementation((username, password, done) => done(null, false))
     const res = await login()
     assert.equal(res.status, 302)
     assert.equal(res.headers.get('location'), '/')
   })
 
   it('should log user in and redirect properly to profile, return user properly', async () => {
-    LoginStub.callsArgWith(2, null, true)
+    LoginStub.mock.mockImplementation((username, password, done) => done(null, true))
     const res = await login()
     assert.equal(res.status, 302)
     assert.equal(res.headers.get('location'), '/profile')

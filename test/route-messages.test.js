@@ -1,6 +1,7 @@
 'use strict'
 
-const assert = require('assert')
+const { describe, it, beforeEach, afterEach } = require('node:test')
+const assert = require('node:assert/strict')
 const Seneca = require('seneca')
 const Web = require('@seneca/web')
 const Express = require('express')
@@ -37,7 +38,7 @@ describe('route messages', () => {
   let server = null
   let exitCode = null
 
-  beforeEach((done) => {
+  beforeEach((t, done) => {
     exitCode = null
     const app = Express()
 
@@ -80,7 +81,7 @@ describe('route messages', () => {
     })
   })
 
-  afterEach((done) => {
+  afterEach((t, done) => {
     server.close(() => si.close(done))
   })
 
