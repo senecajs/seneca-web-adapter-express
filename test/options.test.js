@@ -18,9 +18,9 @@ describe('passing req/res', () => {
     {
       pin: 'cmd:*',
       map: {
-        test: { get: true },
-      },
-    },
+        test: { get: true }
+      }
+    }
   ]
 
   beforeEach((t, done) => {
@@ -58,7 +58,7 @@ describe('passing req/res', () => {
         adapter,
         context: app,
         routes,
-        options: { includeRequest: true, includeResponse: true },
+        options: { includeRequest: true, includeResponse: true }
       })
       si.ready(done)
     })
@@ -77,7 +77,7 @@ describe('passing req/res', () => {
         adapter,
         context: app,
         routes,
-        options: { includeRequest: false, includeResponse: false },
+        options: { includeRequest: false, includeResponse: false }
       })
       si.ready(done)
     })

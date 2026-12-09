@@ -28,10 +28,10 @@ const Routes = [
       profile: { GET: true, secure: { fail: '/' } },
       login: {
         POST: true,
-        auth: { strategy: 'local', pass: '/profile', fail: '/' },
-      },
-    },
-  },
+        auth: { strategy: 'local', pass: '/profile', fail: '/' }
+      }
+    }
+  }
 ]
 
 function AuthPlugin() {
@@ -47,7 +47,7 @@ function login() {
     method: 'POST',
     redirect: 'manual',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ username: 'test', password: 'test' }),
+    body: JSON.stringify({ username: 'test', password: 'test' })
   })
 }
 
@@ -55,7 +55,7 @@ function login() {
 function cookiesOf(res) {
   return res.headers
     .getSetCookie()
-    .map((cookie) => cookie.split(';')[0])
+    .map(cookie => cookie.split(';')[0])
     .join('; ')
 }
 
@@ -80,7 +80,7 @@ describe('secured route', () => {
       adapter: require('..'),
       context: server,
       routes: Routes,
-      auth: Passport,
+      auth: Passport
     })
     si.ready(() => {
       app = server.listen(3000, done)
@@ -92,27 +92,33 @@ describe('secured route', () => {
   })
 
   it('should redirect upon auth failure', async () => {
-    LoginStub.mock.mockImplementation((username, password, done) => done(null, false))
+    LoginStub.mock.mockImplementation((username, password, done) =>
+      done(null, false)
+    )
     const res = await fetch(BASE + '/profile', { redirect: 'manual' })
     assert.equal(res.status, 302)
     assert.equal(res.headers.get('location'), '/')
   })
 
   it('should fail and redirect user back to home', async () => {
-    LoginStub.mock.mockImplementation((username, password, done) => done(null, false))
+    LoginStub.mock.mockImplementation((username, password, done) =>
+      done(null, false)
+    )
     const res = await login()
     assert.equal(res.status, 302)
     assert.equal(res.headers.get('location'), '/')
   })
 
   it('should log user in and redirect properly to profile, return user properly', async () => {
-    LoginStub.mock.mockImplementation((username, password, done) => done(null, true))
+    LoginStub.mock.mockImplementation((username, password, done) =>
+      done(null, true)
+    )
     const res = await login()
     assert.equal(res.status, 302)
     assert.equal(res.headers.get('location'), '/profile')
 
     const profile = await fetch(BASE + '/profile', {
-      headers: { cookie: cookiesOf(res) },
+      headers: { cookie: cookiesOf(res) }
     })
     assert.equal(profile.status, 200)
     assert.deepEqual(await profile.json(), user)
