@@ -22,14 +22,14 @@ describe('express', () => {
   let app = null
 
   const middleware = {
-    head: function (req, res, next) {
+    head: function(req, res, next) {
       res.type('application/json')
       res.status(200)
       next()
     },
-    body: function (req, res) {
+    body: function(req, res) {
       res.json({ success: true })
-    },
+    }
   }
 
   beforeEach((t, done) => {
@@ -50,9 +50,9 @@ describe('express', () => {
       routes: {
         pin: 'role:test,cmd:*',
         map: {
-          ping: true,
-        },
-      },
+          ping: true
+        }
+      }
     }
 
     si.add('role:test,cmd:ping', (msg, reply) => {
@@ -72,9 +72,9 @@ describe('express', () => {
         pin: 'role:test,cmd:*',
         map: {
           one: true,
-          two: true,
-        },
-      },
+          two: true
+        }
+      }
     }
 
     si.add('role:test,cmd:one', (msg, reply) => {
@@ -100,10 +100,10 @@ describe('express', () => {
         pin: 'role:test,cmd:*',
         map: {
           echo: {
-            POST: true,
-          },
-        },
-      },
+            POST: true
+          }
+        }
+      }
     }
 
     si.add('role:test,cmd:echo', (msg, reply) => {
@@ -115,7 +115,7 @@ describe('express', () => {
     const res = await fetch(BASE + '/echo', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ foo: 'bar' }),
+      body: JSON.stringify({ foo: 'bar' })
     })
     const body = await res.json()
 
@@ -126,16 +126,16 @@ describe('express', () => {
   it('post with body parser defined', async () => {
     const config = {
       options: {
-        parseBody: false,
+        parseBody: false
       },
       routes: {
         pin: 'role:test,cmd:*',
         map: {
           echo: {
-            POST: true,
-          },
-        },
-      },
+            POST: true
+          }
+        }
+      }
     }
 
     app.use(Express.json())
@@ -149,7 +149,7 @@ describe('express', () => {
     const res = await fetch(BASE + '/echo', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ foo: 'bar' }),
+      body: JSON.stringify({ foo: 'bar' })
     })
 
     assert.deepEqual(await res.json(), { foo: 'bar' })
@@ -162,10 +162,10 @@ describe('express', () => {
         map: {
           redirect: {
             GET: true,
-            redirect: '/',
-          },
-        },
-      },
+            redirect: '/'
+          }
+        }
+      }
     }
 
     si.add('role:test,cmd:redirect', (msg, reply) => reply())
@@ -182,9 +182,9 @@ describe('express', () => {
       routes: {
         pin: 'role:test,cmd:*',
         map: {
-          boom: true,
-        },
-      },
+          boom: true
+        }
+      }
     }
 
     si.add('role:test,cmd:boom', (msg, reply) => reply(new Error('aw snap!')))
@@ -212,14 +212,14 @@ describe('express', () => {
           pin: 'role:test,cmd:*',
           middleware: ['total not valid'],
           map: {
-            ping: true,
-          },
-        },
+            ping: true
+          }
+        }
       }
 
       const err = await act(si, 'role:web', config).then(
         () => null,
-        (err) => err
+        err => err
       )
 
       assert.ok(err, 'expected the route mapping to fail')
@@ -235,9 +235,9 @@ describe('express', () => {
           pin: 'role:test,cmd:*',
           middleware: ['head', 'body'],
           map: {
-            ping: true,
-          },
-        },
+            ping: true
+          }
+        }
       }
 
       si.add('role:test,cmd:ping', (msg, reply) => {
@@ -256,25 +256,25 @@ describe('express', () => {
         routes: {
           pin: 'role:test,cmd:*',
           map: {
-            ping: true,
-          },
-        },
+            ping: true
+          }
+        }
       }
 
       si.add('role:test,cmd:ping', (msg, reply) => {
         reply(null, { res: 'ping!' })
       })
 
-      si.add('role:web', function (msg, cb) {
+      si.add('role:web', function(msg, cb) {
         msg.routes.middleware = [
-          function (req, res, next) {
+          function(req, res, next) {
             res.type('application/json')
             res.status(200)
             next()
           },
-          function (req, res) {
+          function(req, res) {
             res.json({ success: true })
-          },
+          }
         ]
         this.prior(msg, cb)
       })

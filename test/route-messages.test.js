@@ -19,13 +19,13 @@ function act(seneca, pattern, msg) {
 // A plugin with error templates, to check that route actions keep their
 // own plugin context (this.error finds the templates through it).
 function shop() {
-  this.add('role:test,cmd:coded', function (msg, reply) {
+  this.add('role:test,cmd:coded', function(msg, reply) {
     reply(this.error('missing_item'))
   })
 }
 
 shop.errors = {
-  missing_item: 'An order needs an item.',
+  missing_item: 'An order needs an item.'
 }
 
 // Routes given in the plugin options are mapped while Seneca loads the
@@ -47,10 +47,10 @@ describe('route messages', () => {
       // A fatal error ends with system.exit. Record the call, so that a
       // regression fails a test instead of ending the test run.
       system: {
-        exit: (code) => {
+        exit: code => {
           exitCode = code
-        },
-      },
+        }
+      }
     })
 
     si.add('role:test,cmd:boom', (msg, reply) => reply(new Error('aw snap!')))
@@ -65,8 +65,8 @@ describe('route messages', () => {
       context: app,
       routes: {
         pin: 'role:test,cmd:*',
-        map: { boom: true, inspect: true, coded: true },
-      },
+        map: { boom: true, inspect: true, coded: true }
+      }
     })
 
     si.ready(() => {
@@ -106,7 +106,7 @@ describe('route messages', () => {
     const res = await fetch(BASE + '/coded')
     assert.equal(res.status, 500)
     assert.deepEqual(await res.json(), {
-      message: 'seneca: An order needs an item.',
+      message: 'seneca: An order needs an item.'
     })
   })
 
@@ -118,7 +118,10 @@ describe('route messages', () => {
 
   it('have their own transaction when mapped at runtime', async () => {
     await act(si, 'role:web', {
-      routes: { pin: 'role:test,cmd:*', map: { inspect: { GET: true, alias: '/later' } } },
+      routes: {
+        pin: 'role:test,cmd:*',
+        map: { inspect: { GET: true, alias: '/later' } }
+      }
     })
 
     const first = await (await fetch(BASE + '/later')).json()
